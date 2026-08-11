@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport: Makes the page responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="TaskFlow — A full-stack MERN todo app with authentication, priorities, and due dates. Stay organized and productive."
+    />
+    <meta name="keywords" content="todo app, task manager, MERN stack, productivity" />
+    <meta name="author" content="TaskFlow App" />
+
+    <!-- Open Graph / Social Media Preview -->
+    <meta property="og:title" content="TaskFlow — Smart Task Manager" />
+    <meta property="og:description" content="Organize your tasks with priorities, due dates, and a beautiful interface." />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon (uses emoji as a simple favicon) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>" />
+
+    <!-- Google Fonts: Inter (modern, clean sans-serif typeface) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>TaskFlow — Smart Task Manager</title>
+  </head>
+  <body>
+    <!--
+      Root Mount Point:
+      React renders the entire app INSIDE this div.
+      Initially this div is empty; React fills it via main.jsx.
+      This pattern is called a "Single Page Application" (SPA) —
+      the HTML page is loaded once, and React dynamically updates
+      the DOM without full page reloads.
+    -->
+    <div id="root"></div>
+
+    <!--
+      The type="module" tells the browser this is an ES Module.
+      Vite processes main.jsx (JSX → JavaScript, imports → bundles)
+      and injects the result here during development.
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
