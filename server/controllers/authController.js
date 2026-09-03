@@ -67,7 +67,7 @@ const generateTokenAndSetCookie = (res, userId) => {
 
     // sameSite: 'strict' → cookie is only sent for same-site requests
     // Prevents CSRF (Cross-Site Request Forgery) attacks
-    sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
 
     // maxAge: how long the cookie lives in the browser (in milliseconds)
     // 24 * 60 * 60 * 1000 = 1 day
@@ -216,7 +216,7 @@ const logout = (req, res) => {
     httpOnly: true,
     expires: new Date(0), // Set expiry to Unix epoch (already expired)
     secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
   });
 
   return res.status(200).json({

@@ -28,7 +28,7 @@ import axios from 'axios';
 const api = axios.create({
   // baseURL: All requests using this instance will be prepended with '/api'
   // Combined with Vite's proxy → forwards to http://localhost:5000/api
-  baseURL: '/api',
+   baseURL: import.meta.env.VITE_API_URL || '/api',
 
   // withCredentials: true tells the browser to include cookies in all requests.
   // This is REQUIRED for our JWT cookie to be sent to the backend.
