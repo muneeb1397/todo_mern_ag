@@ -26,10 +26,10 @@
    ============================================================ */
 :root {
   /* -- Color Palette -- */
-  --primary: #6366f1;          /* Indigo — main brand color */
-  --primary-dark: #4f46e5;     /* Darker indigo for hover states */
-  --primary-light: #a5b4fc;    /* Lighter indigo for accents */
-  --primary-glow: rgba(99, 102, 241, 0.3); /* For glowing effects */
+--primary: #0ea5e9;
+--primary-dark: #0284c7;
+--primary-light: #7dd3fc;
+--primary-glow: rgba(14, 165, 233, 0.3);
 
   --success: #10b981;          /* Emerald green — completed todos */
   --success-light: rgba(16, 185, 129, 0.15);
@@ -47,12 +47,12 @@
   --priority-urgent: #ef4444;
 
   /* -- Background & Surface Colors (Dark Mode — default) -- */
-  --bg-primary: #0f0f1a;       /* Deepest background */
-  --bg-secondary: #1a1a2e;     /* Card/panel background */
-  --bg-tertiary: #16213e;      /* Slightly lighter surface */
-  --bg-hover: #1e1e35;         /* Hover state background */
-  --border: rgba(255, 255, 255, 0.08); /* Subtle border */
-  --border-focus: rgba(99, 102, 241, 0.5); /* Focus border */
+--bg-primary: #0a0f1a;       /* Deepest background */
+--bg-secondary: #101a2e;     /* Card/panel background */
+--bg-tertiary: #142238;      /* Slightly lighter surface */
+--bg-hover: #182a45;         /* Hover state background */
+--border: rgba(255, 255, 255, 0.08); /* Subtle border */
+--border-focus: rgba(14, 165, 233, 0.5); /* Focus border */
 
   /* -- Text Colors -- */
   --text-primary: #f1f5f9;     /* Main text — near white */
@@ -111,7 +111,7 @@
   --bg-tertiary: #f1f5f9;
   --bg-hover: #f0f0ff;
   --border: rgba(0, 0, 0, 0.08);
-  --border-focus: rgba(99, 102, 241, 0.5);
+  --border-focus: rgba(14, 165, 233, 0.5);
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
