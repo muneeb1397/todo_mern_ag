@@ -2,7 +2,7 @@
 // mobile/src/screens/LoginScreen.js — Styled Mobile Login Screen
 // ============================================================
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -13,31 +13,48 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-} from 'react-native';
-import { useAuth } from '../context/AuthContext';
-import { COLORS, FONTS, SIZES, SHADOWS } from '../constants/theme';
+} from "react-native";
+import { useAuth } from "../context/AuthContext";
+import { COLORS, FONTS, SIZES, SHADOWS } from "../constants/theme";
 
 const LoginScreen = ({ navigation }) => {
   const { login } = useAuth();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
+
+  // const handleLogin = async () => {
+  //   if (!email.trim() || !password) {
+  //     setError('Please enter both email and password.');
+  //     return;
+  //   }
+
+  //   setSubmitting(true);
+  //   setError('');
+
+  //   const res = await login(email.trim(), password);
+  //   setSubmitting(false);
+
+  //   if (!res.success) {
+  //     setError(res.error);
+  //   }
+  // };
 
   const handleLogin = async () => {
     if (!email.trim() || !password) {
-      setError('Please enter both email and password.');
+      setError("Please enter both email and password.");
       return;
     }
 
     setSubmitting(true);
-    setError('');
+    setError("");
 
     const res = await login(email.trim(), password);
-    setSubmitting(false);
 
     if (!res.success) {
+      setSubmitting(false); // ← only runs on failure now
       setError(res.error);
     }
   };
@@ -45,9 +62,12 @@ const LoginScreen = ({ navigation }) => {
   return (
     <KeyboardAvoidingView
       style={styles.keyboardView}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.cardContainer}>
           {/* Logo Badge */}
           <View style={styles.logoBadge}>
@@ -56,7 +76,9 @@ const LoginScreen = ({ navigation }) => {
           </View>
 
           <Text style={styles.welcomeText}>Welcome back</Text>
-          <Text style={styles.subtitleText}>Sign in to your task workspace</Text>
+          <Text style={styles.subtitleText}>
+            Sign in to your task workspace
+          </Text>
 
           {error ? (
             <View style={styles.errorBox}>
@@ -73,7 +95,7 @@ const LoginScreen = ({ navigation }) => {
             value={email}
             onChangeText={(txt) => {
               setEmail(txt);
-              setError('');
+              setError("");
             }}
             keyboardType="email-address"
             autoCapitalize="none"
@@ -88,7 +110,7 @@ const LoginScreen = ({ navigation }) => {
               value={password}
               onChangeText={(txt) => {
                 setPassword(txt);
-                setError('');
+                setError("");
               }}
               secureTextEntry={!showPassword}
             />
@@ -96,7 +118,7 @@ const LoginScreen = ({ navigation }) => {
               style={styles.eyeBtn}
               onPress={() => setShowPassword((prev) => !prev)}
             >
-              <Text style={styles.eyeText}>{showPassword ? '🙈' : '👁️'}</Text>
+              <Text style={styles.eyeText}>{showPassword ? "🙈" : "👁️"}</Text>
             </TouchableOpacity>
           </View>
 
@@ -117,7 +139,7 @@ const LoginScreen = ({ navigation }) => {
           {/* Register Link */}
           <View style={styles.footerRow}>
             <Text style={styles.footerText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+            <TouchableOpacity onPress={() => navigation.navigate("Register")}>
               <Text style={styles.registerLink}>Create one free →</Text>
             </TouchableOpacity>
           </View>
@@ -134,12 +156,12 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 20,
   },
   cardContainer: {
-    width: '100%',
+    width: "100%",
     maxWidth: 420,
     backgroundColor: COLORS.cardDark,
     borderRadius: 24,
@@ -149,9 +171,9 @@ const styles = StyleSheet.create({
     ...SHADOWS.card,
   },
   logoBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 8,
     marginBottom: 16,
   },
@@ -161,30 +183,30 @@ const styles = StyleSheet.create({
   logoTitle: {
     color: COLORS.accentYellow,
     fontSize: SIZES.title,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontFamily: FONTS.bold,
   },
   welcomeText: {
     color: COLORS.textPrimary,
     fontSize: SIZES.xxl,
-    fontWeight: 'bold',
-    textAlign: 'center',
+    fontWeight: "bold",
+    textAlign: "center",
     fontFamily: FONTS.bold,
   },
   subtitleText: {
     color: COLORS.textMuted,
     fontSize: SIZES.sm,
-    textAlign: 'center',
+    textAlign: "center",
     marginBottom: 20,
     fontFamily: FONTS.regular,
   },
   errorBox: {
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    backgroundColor: "rgba(239, 68, 68, 0.15)",
     borderRadius: 12,
     padding: 12,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.3)',
+    borderColor: "rgba(239, 68, 68, 0.3)",
   },
   errorText: {
     color: COLORS.danger,
@@ -210,14 +232,14 @@ const styles = StyleSheet.create({
     borderColor: COLORS.borderDark,
   },
   passwordWrapper: {
-    position: 'relative',
-    justifyContent: 'center',
+    position: "relative",
+    justifyContent: "center",
   },
   passwordInput: {
     paddingRight: 48,
   },
   eyeBtn: {
-    position: 'absolute',
+    position: "absolute",
     right: 14,
     padding: 6,
   },
@@ -228,20 +250,20 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.accentYellow,
     borderRadius: 14,
     paddingVertical: 14,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 20,
     ...SHADOWS.yellowGlow,
   },
   loginBtnText: {
     color: COLORS.textDark,
     fontSize: SIZES.base,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontFamily: FONTS.bold,
   },
   footerRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     marginTop: 20,
     paddingTop: 16,
     borderTopWidth: 1,
@@ -255,7 +277,7 @@ const styles = StyleSheet.create({
   registerLink: {
     color: COLORS.accentLime,
     fontSize: SIZES.xs,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     fontFamily: FONTS.bold,
   },
 });
