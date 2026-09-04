@@ -20,16 +20,20 @@ import Loader from './src/components/Loader';
 import { COLORS } from './src/constants/theme';
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
-    Outfit_300Light,
-    Outfit_400Regular,
-    Outfit_600SemiBold,
-    Outfit_700Bold,
-  });
+  const [fontsLoaded, fontError] = useFonts({
+  Outfit_300Light,
+  Outfit_400Regular,
+  Outfit_600SemiBold,
+  Outfit_700Bold,
+});
 
-  if (!fontsLoaded) {
-    return <Loader fullScreen message="Loading Outfit Custom Fonts..." />;
-  }
+if (fontError) {
+  return <Loader fullScreen message={`Font error: ${fontError.message}`} />;
+}
+
+if (!fontsLoaded) {
+  return <Loader fullScreen message="Loading Outfit Custom Fonts..." />;
+}
 
   return (
     <SafeAreaProvider>
