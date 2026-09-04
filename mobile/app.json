@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
     "splash": {},
     "ios": {
       "supportsTablet": true,
@@ -17,16 +18,16 @@
       "bundler": "metro"
     },
     "plugins": [
-  "expo-asset",
-  [
-    "expo-build-properties",
-    {
-      "android": {
-        "kotlinVersion": "1.9.25"
-      }
-    }
-  ]
-],
+      "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "591b7b25-9749-45bd-a9f5-53b0a39fa363"
