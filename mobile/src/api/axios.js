@@ -42,8 +42,6 @@ api.interceptors.request.use(
       const token = await AsyncStorage.getItem('userToken');
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
-        // Also send in Cookie header for cookie-parser compatibility
-        config.headers.Cookie = `token=${token}`;
       }
     } catch (error) {
       console.log('Error reading token from AsyncStorage', error);

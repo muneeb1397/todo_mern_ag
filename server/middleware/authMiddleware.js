@@ -51,16 +51,24 @@ const User = require('../models/User');
 //   next → A function to call the NEXT middleware or route handler
 const protect = async (req, res, next) => {
   try {
-    // ------ STEP 1: Extract the JWT from cookies ------
-    // req.cookies is populated by the 'cookie-parser' middleware in server.js
-    // We stored our JWT under the key 'token' when logging in
-    const token = req.cookies.token;
+    // ------ STEP 1: Extract the JWT ------
+    // Web clients send it via HTTP-only cookie.
+    // Native mobile clients (React Native / Expo) cannot use cookies the same
+    // way, so they send it via the Authorization header: "Bearer <token>".
+    // We check the cookie first, then fall back to the header.
+    let token = req.cookies.token;
 
-    // If no token found in cookies, reject the request immediately
+    if (!token) {
+      const authHeader = req.headers.authorization;
+      if (authHeader && authHeader.startsWith('Bearer ')) {
+        token = authHeader.split(' ')[1];
+      }
+    }
+
+    // If no token found in either place, reject the request immediately
     if (!token) {
       return res.status(401).json({
         success: false,
-        // 401 = Unauthorized (not authenticated)
         message: 'Not authorized — please log in to access this resource',
       });
     }

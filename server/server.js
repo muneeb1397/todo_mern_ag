@@ -90,8 +90,19 @@ app.use(helmet({
 // cors() adds headers that tell the browser: "This other origin is allowed."
 app.use(
   cors({
-    // Only allow requests from our React frontend
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    // Allow the web frontend origin, plus native mobile apps (which send no Origin).
+    // The function form lets us accept requests with no Origin header (native apps)
+    // while still restricting browser-based origins in production.
+    origin: (origin, callback) => {
+      const allowed = process.env.CLIENT_URL || 'http://localhost:5173';
+      // Native mobile apps (Expo APK) send no Origin header — always allow them.
+      if (!origin) return callback(null, true);
+      // Allow any origin when CLIENT_URL is set to wildcard '*'
+      if (allowed === '*') return callback(null, true);
+      // Allow the configured frontend URL
+      if (origin === allowed) return callback(null, true);
+      callback(new Error(`CORS: origin ${origin} not allowed`));
+    },
     // Allow credentials (cookies) to be sent with cross-origin requests
     // This is REQUIRED for our JWT cookie to be sent from frontend to backend
     credentials: true,

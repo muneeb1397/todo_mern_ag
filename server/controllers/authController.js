@@ -1,5 +1,5 @@
-// ============================================================
-// controllers/authController.js — Authentication Business Logic
+﻿// ============================================================
+// controllers/authController.js â€” Authentication Business Logic
 // ============================================================
 //
 // WHAT IS A CONTROLLER?
@@ -12,17 +12,17 @@
 //     4. Sends back a response
 //
 // WHY SEPARATE CONTROLLERS FROM ROUTES?
-//   Separation of Concerns — routes just define the URL patterns,
+//   Separation of Concerns â€” routes just define the URL patterns,
 //   controllers handle what actually happens. This makes the code:
 //     - Easier to test (you can test controllers independently)
 //     - Easier to read (each file has one clear purpose)
 //     - Easier to maintain (changes in one don't break the other)
 //
 // FUNCTIONS IN THIS FILE:
-//   - register  → POST /api/auth/register
-//   - login     → POST /api/auth/login
-//   - logout    → POST /api/auth/logout
-//   - getMe     → GET  /api/auth/me
+//   - register  â†’ POST /api/auth/register
+//   - login     â†’ POST /api/auth/login
+//   - logout    â†’ POST /api/auth/logout
+//   - getMe     â†’ GET  /api/auth/me
 // ============================================================
 
 const jwt = require('jsonwebtoken');
@@ -36,7 +36,7 @@ const User = require('../models/User');
 // This function is reused in both register() and login().
 //
 // WHY A HELPER FUNCTION?
-//   DRY principle — Don't Repeat Yourself. Both register and login
+//   DRY principle â€” Don't Repeat Yourself. Both register and login
 //   need to generate a token and set a cookie. We extract that
 //   logic into one reusable function.
 const generateTokenAndSetCookie = (res, userId) => {
@@ -57,15 +57,15 @@ const generateTokenAndSetCookie = (res, userId) => {
 
   // res.cookie(name, value, options) sets a cookie on the response
   res.cookie('token', token, {
-    // httpOnly: true → cookie CANNOT be accessed by JavaScript
+    // httpOnly: true â†’ cookie CANNOT be accessed by JavaScript
     // This blocks XSS attacks that try to steal tokens via document.cookie
     httpOnly: true,
 
-    // secure: true → cookie is ONLY sent over HTTPS (encrypted connections)
+    // secure: true â†’ cookie is ONLY sent over HTTPS (encrypted connections)
     // We disable this in development (localhost uses HTTP, not HTTPS)
     secure: process.env.NODE_ENV === 'production',
 
-    // sameSite: 'strict' → cookie is only sent for same-site requests
+    // sameSite: 'strict' â†’ cookie is only sent for same-site requests
     // Prevents CSRF (Cross-Site Request Forgery) attacks
     sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
 
@@ -119,12 +119,13 @@ const register = async (req, res, next) => {
 
     // ------ STEP 5: Generate JWT and set cookie ------
     // user._id is the MongoDB ObjectId auto-generated for this document
-    generateTokenAndSetCookie(res, user._id);
-
+    const token = generateTokenAndSetCookie(res, user._id);
     // ------ STEP 6: Send success response ------
     // 201 = Created (a new resource was successfully created)
+    // token is included in the body so native mobile clients can store it.
     return res.status(201).json({
       success: true,
+      token,
       message: 'Account created successfully',
       user: {
         id: user._id,
@@ -165,7 +166,7 @@ const login = async (req, res, next) => {
 
     if (!user) {
       // SECURITY NOTE: We return a VAGUE error message on purpose.
-      // Don't reveal whether the email exists or not — that leaks info
+      // Don't reveal whether the email exists or not â€” that leaks info
       // that attackers could use to enumerate valid email addresses.
       return res.status(401).json({
         success: false,
@@ -179,16 +180,17 @@ const login = async (req, res, next) => {
     if (!isPasswordCorrect) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid email or password', // Same message — keeps it vague
+        message: 'Invalid email or password', // Same message â€” keeps it vague
       });
     }
 
     // ------ Generate JWT and set cookie ------
-    generateTokenAndSetCookie(res, user._id);
+    const token = generateTokenAndSetCookie(res, user._id);
 
     // ------ Send success response ------
     return res.status(200).json({
       success: true,
+      token,
       message: 'Logged in successfully',
       user: {
         id: user._id,
