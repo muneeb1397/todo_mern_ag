@@ -9,13 +9,13 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
 } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { COLORS, FONTS, SIZES, SHADOWS } from '../constants/theme';
+import Loader from '../components/Loader';
 
 const RegisterScreen = ({ navigation }) => {
   const { register } = useAuth();
@@ -137,7 +137,7 @@ const RegisterScreen = ({ navigation }) => {
             activeOpacity={0.8}
           >
             {submitting ? (
-              <ActivityIndicator color={COLORS.textDark} size="small" />
+              <Loader message="" />
             ) : (
               <Text style={styles.registerBtnText}>🚀 Create Free Account</Text>
             )}

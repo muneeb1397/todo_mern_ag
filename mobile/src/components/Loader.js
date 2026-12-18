@@ -2,9 +2,43 @@
 // mobile/src/components/Loader.js — Styled Mobile Loading Spinner
 // ============================================================
 
-import React from 'react';
-import { View, ActivityIndicator, Text, StyleSheet } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, Animated } from 'react-native';
 import { COLORS, FONTS, SIZES } from '../constants/theme';
+
+// Custom spinner using Animated — avoids the ReactProgressBarViewManager
+// crash that affects ActivityIndicator in Expo Go with New Architecture.
+const Spinner = ({ size = 36, color = COLORS.accentYellow }) => {
+  const rotation = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.timing(rotation, {
+        toValue: 1,
+        duration: 900,
+        useNativeDriver: true,
+      })
+    ).start();
+  }, [rotation]);
+
+  const rotate = rotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '360deg'],
+  });
+
+  return (
+    <Animated.View style={{ transform: [{ rotate }] }}>
+      <View style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        borderWidth: 3,
+        borderColor: 'rgba(255,255,255,0.1)',
+        borderTopColor: color,
+      }} />
+    </Animated.View>
+  );
+};
 
 const Loader = ({ message = 'Loading TaskFlow...', fullScreen = false }) => {
   if (fullScreen) {
@@ -13,7 +47,7 @@ const Loader = ({ message = 'Loading TaskFlow...', fullScreen = false }) => {
         <View style={styles.logoBadge}>
           <Text style={styles.logoText}>✅ TaskFlow</Text>
         </View>
-        <ActivityIndicator size="large" color={COLORS.accentYellow} style={styles.spinner} />
+        <Spinner size={48} color={COLORS.accentYellow} />
         <Text style={styles.messageText}>{message}</Text>
       </View>
     );
@@ -21,7 +55,7 @@ const Loader = ({ message = 'Loading TaskFlow...', fullScreen = false }) => {
 
   return (
     <View style={styles.inlineContainer}>
-      <ActivityIndicator size="medium" color={COLORS.primary} />
+      <Spinner size={20} color={COLORS.primary} />
       <Text style={styles.inlineText}>{message}</Text>
     </View>
   );

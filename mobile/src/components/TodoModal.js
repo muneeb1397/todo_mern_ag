@@ -10,11 +10,11 @@ import {
   TouchableOpacity,
   Modal,
   StyleSheet,
-  ActivityIndicator,
   ScrollView,
 } from 'react-native';
 import { useTodos } from '../context/TodoContext';
 import { COLORS, FONTS, SIZES, SHADOWS } from '../constants/theme';
+import Loader from './Loader';
 
 const PRIORITIES = [
   { id: 'low', label: '🔵 Low' },
@@ -184,7 +184,7 @@ const TodoModal = ({ visible, todo, onClose }) => {
               disabled={submitting}
             >
               {submitting ? (
-                <ActivityIndicator color={COLORS.textDark} size="small" />
+                <Loader message="" />
               ) : (
                 <Text style={styles.submitBtnText}>
                   {isEditing ? 'Save Changes' : 'Create Task'}
