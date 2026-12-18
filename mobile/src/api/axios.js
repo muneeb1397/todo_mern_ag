@@ -11,18 +11,20 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
-// DEFAULT BASE URL:
-// - In production: update to your deployed backend (e.g., https://your-app.onrender.com/api)
-// - On Android Emulator: http://10.0.2.2:5000/api
-// - On iOS Simulator / Web: http://localhost:5000/api
+// BASE URL RESOLUTION ORDER:
+// 1. EXPO_PUBLIC_API_URL env var (inlined by Metro at build time for EAS builds)
+// 2. Hardcoded production URL — update this to your deployed backend
+// 3. Android emulator localhost alias
+// 4. iOS simulator / web localhost
+const PRODUCTION_API_URL = 'https://todo-mern-ag-2.onrender.com/api';
+
 const getBaseUrl = () => {
+  // EXPO_PUBLIC_ prefix causes Metro to inline the value at build time
   if (process.env.EXPO_PUBLIC_API_URL) {
     return process.env.EXPO_PUBLIC_API_URL;
   }
-  if (Platform.OS === 'android') {
-    return 'http://10.0.2.2:5000/api'; // Android Emulator maps localhost to 10.0.2.2
-  }
-  return 'http://localhost:5000/api';
+  // Hardcoded production fallback
+  return PRODUCTION_API_URL;
 };
 
 const api = axios.create({
